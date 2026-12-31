@@ -93,6 +93,7 @@ A full-stack, WhatsApp-style conversational AI assistant built for the **Alumnx 
 │   ├── types.ts
 │   └── utils/formatters.ts     # USD/INR formatting, safe URL checks, CSV formula neutralization
 ├── src/                        # Vite SPA entry point mounting frontend/App.tsx
+├── api/[...path].ts            # Vercel function routing /api/* to Express
 ├── server.ts                   # Unified Express + Vite dev/prod server (port 3000)
 ├── ARCHITECTURE.md             # Deep dive into agent design, RAG, MCP, cost model & security
 └── README.md
@@ -113,6 +114,7 @@ APP_URL="http://localhost:3000"
 
 - `GEMINI_API_KEY` is required for live chat responses, embeddings, resume analysis, job ranking, and AI sentiment evaluation.
 - `DATABASE_URL` is required and stores conversations and saved jobs in PostgreSQL. Existing `backend/data/store.json` data is imported automatically when the database tables are empty.
+- On Vercel, configure `DATABASE_URL` in the project's Environment Variables for each deployment environment; the local `.env` file is not deployed.
 - `ALUMNX_MCP_URL` is optional; when set (must be an HTTPS URL on `api.alumnx.com` or `*.alumnx.com`), live personalized job cards appear directly in chat.
 - Credentials stay strictly server-side in `process.env` and are never exposed in client bundles or API responses.
 

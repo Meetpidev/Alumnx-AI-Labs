@@ -5,6 +5,7 @@ import type { ApplicationStatus, Conversation, DatabaseSchema, SavedJob } from '
 
 const LEGACY_STORE_PATH = path.resolve(process.cwd(), 'backend', 'data', 'store.json');
 let pool: Pool | undefined;
+let initializationPromise: Promise<void> | undefined;
 
 function getPool(): Pool {
   if (!pool) {
@@ -100,8 +101,7 @@ async function migrateLegacyData(database: Pool): Promise<void> {
   }
 }
 
-export async function initializeDatabase(): Promise<void> {
-  if (pool) return;
+async function connectDatabase(): Promise<void> {
   const connectionString = process.env.DATABASE_URL?.trim();
   if (!connectionString) {
     throw new Error('DATABASE_URL must be configured to use PostgreSQL persistence.');
@@ -116,6 +116,16 @@ export async function initializeDatabase(): Promise<void> {
     await database.end();
     throw err;
   }
+}
+
+export function initializeDatabase(): Promise<void> {
+  if (pool) return Promise.resolve();
+  if (!initializationPromise) {
+    initializationPromise = connectDatabase().finally(() => {
+      initializationPromise = undefined;
+    });
+  }
+  return initializationPromise;
 }
 
 export async function listConversations(): Promise<Conversation[]> {

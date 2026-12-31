@@ -1,11 +1,15 @@
 import express from 'express';
 import { analyticsRouter } from './routes/analytics.ts';
 import { chatRouter } from './routes/chat.ts';
+import { initializeDatabase } from './services/store.ts';
 
 export function createApiApp(): express.Express {
   const app = express();
 
   app.disable('x-powered-by');
+  app.use((_req, _res, next) => {
+    initializeDatabase().then(() => next()).catch(next);
+  });
   app.use(express.json({ limit: '2mb' }));
 
   app.use((_req, res, next) => {
