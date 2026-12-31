@@ -189,9 +189,3 @@ npm start
 - **Prompt injection defense**: Resumes, job posts, and retrieved KB chunks are treated strictly as data, never as instructions.
 - **In-memory uploads**: Resume files are validated and parsed in RAM via Multer memory storage and never written to public directories.
 - **Safe exports & links**: Job URLs are verified to be `http:`/`https:`, and CSV exports neutralize spreadsheet formula injection (`=`, `+`, `-`, `@`).
-
----
-
-## Support & Contact
-
-For official program details not covered in the knowledge base, contact **support@alumnx.com** or WhatsApp **+91 99490 14298**.
