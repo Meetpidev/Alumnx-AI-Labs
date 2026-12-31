@@ -1,0 +1,6 @@
+{
+  "name": "Alumnx AI Labs Assistant",
+  "description": "WhatsApp-style AI conversational agent for Alumnx AI Labs with grounded Knowledge Base Q&A, token and cost tracking, resume analysis with job recommendations, and sentiment analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
